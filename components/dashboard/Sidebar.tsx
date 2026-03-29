@@ -5,7 +5,6 @@ import {
   LayoutDashboard,
   Users,
   GraduationCap,
-  Receipt,
   BookOpen,
   ShieldCheck,
   Settings,
@@ -30,112 +29,144 @@ import {
   FileCheck,
 } from "lucide-react";
 
-// Typage pour les éléments de menu
+// Taille d'icône standardisée pour la compacité
+const ICON_SIZE = 14;
+
 interface MenuItem {
   icon: React.ReactNode;
   label: string;
   active?: boolean;
 }
 
-// Cartographie complète des menus par rôle
 const menuByRole: Record<string, MenuItem[]> = {
   Promoteur: [
-    { icon: <LayoutDashboard size={18} />, label: "Vue Groupe", active: true },
-    { icon: <BarChart3 size={18} />, label: "Analyses Financières" },
-    { icon: <Building2 size={18} />, label: "Établissements" },
-    { icon: <Settings size={18} />, label: "Configuration SaaS" },
+    {
+      icon: <LayoutDashboard size={ICON_SIZE} />,
+      label: "Vue Groupe",
+      active: true,
+    },
+    { icon: <BarChart3 size={ICON_SIZE} />, label: "Analyses Financières" },
+    { icon: <Building2 size={ICON_SIZE} />, label: "Établissements" },
+    { icon: <Settings size={ICON_SIZE} />, label: "Configuration SaaS" },
   ],
   Proviseur: [
     {
-      icon: <LayoutDashboard size={18} />,
+      icon: <LayoutDashboard size={ICON_SIZE} />,
       label: "Tableau de Bord",
       active: true,
     },
-    { icon: <Users size={18} />, label: "Gestion du Personnel" },
-    { icon: <FileCheck size={18} />, label: "Validations Finales" },
-    { icon: <MessageSquare size={18} />, label: "Communication" },
-    { icon: <Settings size={18} />, label: "Paramètres École" },
+    { icon: <Users size={ICON_SIZE} />, label: "Gestion du Personnel" },
+    { icon: <FileCheck size={ICON_SIZE} />, label: "Validations Finales" },
+    { icon: <MessageSquare size={ICON_SIZE} />, label: "Communication" },
+    { icon: <Settings size={ICON_SIZE} />, label: "Paramètres École" },
   ],
   Censeur: [
-    { icon: <Calendar size={18} />, label: "Emplois du Temps", active: true },
-    { icon: <FileSignature size={18} />, label: "Validation des Notes" },
-    { icon: <ClipboardList size={18} />, label: "Suivi Pédagogique" },
-    { icon: <Building2 size={18} />, label: "Classes & Séries" },
+    {
+      icon: <Calendar size={ICON_SIZE} />,
+      label: "Emplois du Temps",
+      active: true,
+    },
+    { icon: <FileSignature size={ICON_SIZE} />, label: "Validation des Notes" },
+    { icon: <ClipboardList size={ICON_SIZE} />, label: "Suivi Pédagogique" },
+    { icon: <Building2 size={ICON_SIZE} />, label: "Classes & Séries" },
   ],
   Surveillant: [
-    { icon: <ShieldCheck size={18} />, label: "Discipline", active: true },
-    { icon: <UserCheck size={18} />, label: "Pointage Absences" },
-    { icon: <FileText size={18} />, label: "Billets de Sortie" },
-    { icon: <ClipboardList size={18} />, label: "Registre Conduite" },
+    {
+      icon: <ShieldCheck size={ICON_SIZE} />,
+      label: "Discipline",
+      active: true,
+    },
+    { icon: <UserCheck size={ICON_SIZE} />, label: "Pointage Absences" },
+    { icon: <FileText size={ICON_SIZE} />, label: "Billets de Sortie" },
+    { icon: <ClipboardList size={ICON_SIZE} />, label: "Registre Conduite" },
   ],
   Comptable: [
-    { icon: <Wallet size={18} />, label: "Journal de Caisse", active: true },
-    { icon: <Receipt size={18} />, label: "Paiements Scolarité" },
-    { icon: <CreditCard size={18} />, label: "Gestion des Salaires" },
-    { icon: <BarChart3 size={18} />, label: "États Financiers" },
+    {
+      icon: <Wallet size={ICON_SIZE} />,
+      label: "Journal de Caisse",
+      active: true,
+    },
+    { icon: <Receipt size={ICON_SIZE} />, label: "Paiements Scolarité" },
+    { icon: <CreditCard size={ICON_SIZE} />, label: "Gestion des Salaires" },
+    { icon: <BarChart3 size={ICON_SIZE} />, label: "États Financiers" },
   ],
   Secretaire: [
-    { icon: <UserPlus size={18} />, label: "Inscriptions", active: true },
-    { icon: <FolderArchive size={18} />, label: "Archives Élèves" },
-    { icon: <FileSignature size={18} />, label: "Examens Officiels" },
-    { icon: <FileText size={18} />, label: "Certificats & Docs" },
+    {
+      icon: <UserPlus size={ICON_SIZE} />,
+      label: "Inscriptions",
+      active: true,
+    },
+    { icon: <FolderArchive size={ICON_SIZE} />, label: "Archives Élèves" },
+    { icon: <FileSignature size={ICON_SIZE} />, label: "Examens Officiels" },
+    { icon: <FileText size={ICON_SIZE} />, label: "Certificats & Docs" },
   ],
   Intendant: [
-    { icon: <Package size={18} />, label: "Gestion des Stocks", active: true },
-    { icon: <Utensils size={18} />, label: "Cantine Scolaire" },
-    { icon: <Truck size={18} />, label: "Transport & Bus" },
-    { icon: <ClipboardList size={18} />, label: "Inventaire Matériel" },
+    {
+      icon: <Package size={ICON_SIZE} />,
+      label: "Gestion des Stocks",
+      active: true,
+    },
+    { icon: <Utensils size={ICON_SIZE} />, label: "Cantine Scolaire" },
+    { icon: <Truck size={ICON_SIZE} />, label: "Transport & Bus" },
+    { icon: <ClipboardList size={ICON_SIZE} />, label: "Inventaire Matériel" },
   ],
   Enseignant: [
-    { icon: <BookOpen size={18} />, label: "Cahier de Texte", active: true },
-    { icon: <ClipboardList size={18} />, label: "Saisie des Notes" },
-    { icon: <UserCheck size={18} />, label: "Appel de Classe" },
-    { icon: <FileText size={18} />, label: "Ressources" },
+    {
+      icon: <BookOpen size={ICON_SIZE} />,
+      label: "Cahier de Texte",
+      active: true,
+    },
+    { icon: <ClipboardList size={ICON_SIZE} />, label: "Saisie des Notes" },
+    { icon: <UserCheck size={ICON_SIZE} />, label: "Appel de Classe" },
+    { icon: <FileText size={ICON_SIZE} />, label: "Ressources" },
   ],
   Parent: [
-    { icon: <Baby size={18} />, label: "Suivi Enfants", active: true },
-    { icon: <Trophy size={18} />, label: "Notes & Bulletins" },
-    { icon: <Wallet size={18} />, label: "Scolarité & Frais" },
-    { icon: <MessageSquare size={18} />, label: "Contact École" },
+    { icon: <Baby size={ICON_SIZE} />, label: "Suivi Enfants", active: true },
+    { icon: <Trophy size={ICON_SIZE} />, label: "Notes & Bulletins" },
+    { icon: <Wallet size={ICON_SIZE} />, label: "Scolarité & Frais" },
+    { icon: <MessageSquare size={ICON_SIZE} />, label: "Contact École" },
   ],
   Eleve: [
-    { icon: <LayoutDashboard size={18} />, label: "Mon Espace", active: true },
-    { icon: <Clock size={18} />, label: "Emploi du Temps" },
-    { icon: <BookOpen size={18} />, label: "Cours & Devoirs" },
-    { icon: <Trophy size={18} />, label: "Mes Résultats" },
+    {
+      icon: <LayoutDashboard size={ICON_SIZE} />,
+      label: "Mon Espace",
+      active: true,
+    },
+    { icon: <Clock size={ICON_SIZE} />, label: "Emploi du Temps" },
+    { icon: <BookOpen size={ICON_SIZE} />, label: "Cours & Devoirs" },
+    { icon: <Trophy size={ICON_SIZE} />, label: "Mes Résultats" },
   ],
 };
 
 export const Sidebar = ({ role }: { role: string }) => {
-  // Récupération des menus. Si le rôle n'existe pas, on affiche un menu vide par défaut.
   const menus = menuByRole[role] || [];
 
   return (
-    <aside className="w-64 bg-[#f6f9fc] border-r border-slate-200/60 flex flex-col h-full z-40">
-      {/* Section Logo */}
-      <div className="p-6">
-        <div className="flex items-center gap-2 mb-8">
-          <div className="w-8 h-8 bg-indigo-600 rounded-[2px] flex items-center justify-center text-white font-bold shadow-indigo-100">
+    <aside className="w-52 bg-[#f8fafc] border-r border-slate-200 flex flex-col h-full z-40 transition-all">
+      {/* Section Logo - Plus petite */}
+      <div className="p-4">
+        <div className="flex items-center gap-2 mb-6">
+          <div className="w-7 h-7 bg-indigo-600 rounded-[3px] flex items-center justify-center text-white font-black text-sm shadow-sm shadow-indigo-100">
             E
           </div>
-          <span className="font-bold text-slate-900 tracking-tighter text-xl">
+          <span className="font-black text-slate-900 tracking-tighter text-lg uppercase">
             EduFlow
           </span>
         </div>
 
-        {/* Navigation dynamique par rôle */}
-        <nav className="space-y-1">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4 pl-3">
+        {/* Navigation dynamique - Compacte */}
+        <nav className="space-y-0.5">
+          <p className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] mb-3 pl-2">
             Menu Principal
           </p>
           {menus.length > 0 ? (
             menus.map((item, i) => (
               <div
                 key={i}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-[2px] text-sm font-semibold transition-all duration-200 cursor-pointer group ${
+                className={`flex items-center gap-2.5 px-2 py-1.5 rounded-[3px] text-[11px] font-bold transition-all duration-150 cursor-pointer group ${
                   item.active
-                    ? "bg-white text-indigo-600 shadow-sm border border-slate-200/50"
-                    : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/50"
+                    ? "bg-white text-indigo-600 shadow-sm border border-slate-200/60"
+                    : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/40"
                 }`}
               >
                 <span
@@ -143,33 +174,33 @@ export const Sidebar = ({ role }: { role: string }) => {
                 >
                   {item.icon}
                 </span>
-                {item.label}
+                <span className="truncate">{item.label}</span>
               </div>
             ))
           ) : (
-            <p className="text-xs text-slate-400 pl-3 italic">
-              Aucun menu défini.
+            <p className="text-[10px] text-slate-400 pl-2 italic">
+              Aucun menu.
             </p>
           )}
         </nav>
       </div>
 
-      {/* Section Bas (Profil / Déconnexion) */}
-      <div className="mt-auto p-6 border-t border-slate-200/60 bg-white/30">
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-3 text-slate-500 hover:text-indigo-600 transition cursor-pointer font-semibold text-sm group">
+      {/* Section Bas (Profil / Déconnexion) - Compacte */}
+      <div className="mt-auto p-3 border-t border-slate-200 bg-white/50">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-[3px] text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition cursor-pointer font-bold text-[11px] group">
             <Settings
-              size={18}
+              size={14}
               className="text-slate-400 group-hover:text-indigo-600"
             />
-            Paramètres
+            <span>Paramètres</span>
           </div>
-          <div className="flex items-center gap-3 text-slate-500 hover:text-rose-600 transition cursor-pointer font-semibold text-sm group">
+          <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-[3px] text-slate-500 hover:text-rose-600 hover:bg-rose-50/50 transition cursor-pointer font-bold text-[11px] group">
             <LogOut
-              size={18}
+              size={14}
               className="text-slate-400 group-hover:text-rose-600"
             />
-            Déconnexion
+            <span>Déconnexion</span>
           </div>
         </div>
       </div>
@@ -177,7 +208,7 @@ export const Sidebar = ({ role }: { role: string }) => {
   );
 };
 
-// Composant optionnel pour les icônes manquantes dans l'import
+// Composant icône interne compact
 function CreditCard(props: any) {
   return (
     <svg
@@ -188,12 +219,35 @@ function CreditCard(props: any) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="2.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
       <rect width="20" height="14" x="2" y="5" rx="2" />
       <line x1="2" x2="22" y1="10" y2="10" />
+    </svg>
+  );
+}
+
+// Fonction Receipt pour compléter
+function Receipt(props: any) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z" />
+      <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+      <path d="M12 17.5V18.5" />
+      <path d="M12 5.5v1" />
     </svg>
   );
 }

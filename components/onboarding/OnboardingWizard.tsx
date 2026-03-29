@@ -2,38 +2,47 @@
 "use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, School, Globe, Settings2 } from "lucide-react";
+import {
+  Check,
+  School,
+  Globe,
+  Settings2,
+  ArrowRight,
+  ArrowLeft,
+} from "lucide-react";
 
 export const OnboardingWizard = () => {
   const [step, setStep] = useState(1);
 
   const steps = [
-    { id: 1, label: "Établissement", icon: <School size={18} /> },
-    { id: 2, label: "Système", icon: <Globe size={18} /> },
-    { id: 3, label: "Configuration", icon: <Settings2 size={18} /> },
+    { id: 1, label: "Établissement", icon: <School size={14} /> },
+    { id: 2, label: "Système", icon: <Globe size={14} /> },
+    { id: 3, label: "Configuration", icon: <Settings2 size={14} /> },
   ];
 
   return (
-    <div className="max-w-2xl mx-auto py-12 px-6">
-      {/* Step Indicator */}
-      <div className="flex justify-between mb-12 relative">
-        <div className="absolute top-1/2 left-0 w-full h-px bg-slate-100 -translate-y-1/2 z-0" />
+    <div className="max-w-md mx-auto py-8 px-4 h-full flex flex-col justify-center">
+      {/* Step Indicator - Plus fin et compact */}
+      <div className="flex justify-between mb-8 relative">
+        <div className="absolute top-[14px] left-0 w-full h-[1px] bg-slate-100 z-0" />
         {steps.map((s) => (
           <div
             key={s.id}
-            className="relative z-10 flex flex-col items-center gap-2"
+            className="relative z-10 flex flex-col items-center gap-1.5"
           >
             <div
-              className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all ${
+              className={`w-7 h-7 rounded-full flex items-center justify-center border transition-all ${
                 step >= s.id
-                  ? "bg-indigo-600 border-indigo-600 text-white"
+                  ? "bg-indigo-600 border-indigo-600 text-white shadow-sm"
                   : "bg-white border-slate-200 text-slate-400"
               }`}
             >
-              {step > s.id ? <Check size={18} /> : s.icon}
+              {step > s.id ? <Check size={14} /> : s.icon}
             </div>
             <span
-              className={`text-[10px] font-bold uppercase tracking-widest ${step >= s.id ? "text-slate-900" : "text-slate-400"}`}
+              className={`text-[9px] font-black uppercase tracking-[0.15em] ${
+                step >= s.id ? "text-slate-900" : "text-slate-400"
+              }`}
             >
               {s.label}
             </span>
@@ -41,48 +50,54 @@ export const OnboardingWizard = () => {
         ))}
       </div>
 
-      {/* Form Content */}
+      {/* Form Content - Card avec arrondi 3px */}
       <AnimatePresence mode="wait">
         <motion.div
           key={step}
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -20 }}
-          className="bg-white p-10 rounded-2xl border border-slate-200 shadow-xl shadow-slate-100"
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -5 }}
+          transition={{ duration: 0.2 }}
+          className="bg-white p-5 rounded-[3px] border border-slate-200 shadow-sm"
         >
           {step === 1 && (
-            <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-slate-900">
-                Parlez-nous de votre école
-              </h3>
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-semibold text-slate-700">
+            <div className="space-y-4">
+              <div className="border-b border-slate-50 pb-2">
+                <h3 className="text-sm font-black text-slate-900 uppercase tracking-tight">
+                  Identité de l'école
+                </h3>
+                <p className="text-[10px] text-slate-400 font-medium">
+                  Informations administratives de base.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-slate-400 tracking-wider">
                     Nom de l'établissement
                   </label>
                   <input
-                    placeholder="Ex: Collège International Vogt"
-                    className="mt-1 w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 ring-indigo-500/10"
+                    placeholder="Ex: Collège Vogt"
+                    className="w-full px-2 py-1.5 text-xs border border-slate-200 rounded-[3px] outline-none focus:border-indigo-500 transition-colors"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-700">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-bold uppercase text-slate-400 tracking-wider">
                       Pays
                     </label>
-                    <select className="mt-1 w-full p-3 border border-slate-200 rounded-lg bg-white outline-none">
+                    <select className="w-full px-2 py-1.5 text-xs border border-slate-200 rounded-[3px] bg-white outline-none">
                       <option>Cameroun</option>
-                      <option>Côte d'Ivoire</option>
                       <option>Sénégal</option>
                     </select>
                   </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-700">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-bold uppercase text-slate-400 tracking-wider">
                       Ville
                     </label>
                     <input
                       placeholder="Ex: Yaoundé"
-                      className="mt-1 w-full p-3 border border-slate-200 rounded-lg outline-none"
+                      className="w-full px-2 py-1.5 text-xs border border-slate-200 rounded-[3px] outline-none"
                     />
                   </div>
                 </div>
@@ -91,73 +106,82 @@ export const OnboardingWizard = () => {
           )}
 
           {step === 2 && (
-            <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-slate-900">
-                Choisissez votre système
-              </h3>
-              <p className="text-slate-500 text-sm">
-                Ceci configurera automatiquement vos types de bulletins et de
-                notations.
-              </p>
-              <div className="grid gap-4">
-                {["Francophone", "Anglophone", "Bilingue (Mixte)"].map(
-                  (sys) => (
-                    <label
-                      key={sys}
-                      className="flex items-center justify-between p-4 border border-slate-200 rounded-xl cursor-pointer hover:border-indigo-600 transition-all group"
-                    >
-                      <span className="font-bold text-slate-700 group-hover:text-indigo-600">
-                        {sys}
-                      </span>
-                      <input
-                        type="radio"
-                        name="system"
-                        className="w-4 h-4 text-indigo-600"
-                      />
-                    </label>
-                  ),
-                )}
+            <div className="space-y-4">
+              <div className="border-b border-slate-50 pb-2">
+                <h3 className="text-sm font-black text-slate-900 uppercase tracking-tight">
+                  Système Éducatif
+                </h3>
+                <p className="text-[10px] text-slate-400 font-medium italic">
+                  Configuration automatique des modèles de bulletins.
+                </p>
+              </div>
+
+              <div className="grid gap-2">
+                {["Francophone", "Anglophone", "Bilingue"].map((sys) => (
+                  <label
+                    key={sys}
+                    className="flex items-center justify-between px-3 py-2 border border-slate-200 rounded-[3px] cursor-pointer hover:bg-indigo-50/30 transition-all group"
+                  >
+                    <span className="text-[11px] font-bold text-slate-700">
+                      {sys}
+                    </span>
+                    <input
+                      type="radio"
+                      name="system"
+                      className="w-3 h-3 text-indigo-600 accent-indigo-600"
+                    />
+                  </label>
+                ))}
               </div>
             </div>
           )}
 
           {step === 3 && (
-            <div className="space-y-6 text-center">
-              <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Check size={32} />
+            <div className="py-4 text-center">
+              <div className="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 border border-emerald-100">
+                <Check size={20} />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900">
-                Tout est prêt !
+              <h3 className="text-sm font-black text-slate-900 uppercase">
+                Configuration terminée
               </h3>
-              <p className="text-slate-500">
-                Votre infrastructure EduFlow est en cours de déploiement. Vous
-                allez être redirigé vers votre tableau de bord promoteur.
+              <p className="text-[10px] text-slate-500 mt-2 max-w-[200px] mx-auto leading-relaxed font-medium">
+                Votre infrastructure est prête. Redirection vers le tableau de
+                bord...
               </p>
             </div>
           )}
 
-          <div className="mt-10 flex justify-between">
-            {step > 1 && (
+          {/* Navigation compacte */}
+          <div className="mt-6 flex justify-between items-center border-t border-slate-50 pt-3">
+            {step > 1 ? (
               <button
                 onClick={() => setStep(step - 1)}
-                className="px-6 py-2 text-slate-500 font-bold"
+                className="flex items-center gap-1 text-[10px] font-bold text-slate-400 hover:text-slate-600 uppercase tracking-widest transition-colors"
               >
-                Retour
+                <ArrowLeft size={10} /> Retour
               </button>
+            ) : (
+              <div />
             )}
+
             <button
               onClick={() =>
                 step < 3
                   ? setStep(step + 1)
                   : (window.location.href = "/dashboard")
               }
-              className="ml-auto px-8 py-3 bg-slate-900 text-white rounded-lg font-bold hover:bg-black transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 text-white rounded-[3px] text-[10px] font-black uppercase tracking-widest hover:bg-indigo-600 transition-all shadow-sm active:scale-95"
             >
-              {step === 3 ? "Accéder au Dashboard" : "Continuer"}
+              {step === 3 ? "Lancer EduFlow" : "Suivant"}
+              {step < 3 && <ArrowRight size={10} />}
             </button>
           </div>
         </motion.div>
       </AnimatePresence>
+
+      <p className="text-center mt-4 text-[9px] text-slate-300 font-bold uppercase tracking-widest">
+        EduFlow Setup Wizard v1.0
+      </p>
     </div>
   );
 };

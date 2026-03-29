@@ -43,7 +43,10 @@ const Hero = () => {
 
         <h1 className="text-[34px] leading-none font-extrabold tracking-tight text-[#1a1f36] mb-8">
           L'infrastructure numérique pour{" "}
-          <span className="text-[#635bff]">piloter votre établissement.</span>
+          <span className="text-[#635bff]">
+            piloter votre{" "}
+            <span className="rounded-none bg-blue-100">établissement.</span>
+          </span>
         </h1>
 
         <p className="text-[14px] text-[#424770] mb-10 leading-relaxed font-medium pr-10">

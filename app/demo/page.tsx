@@ -13,6 +13,7 @@ import { IntendantView } from "@/roles/IntendantView";
 import { ProviseurView } from "@/roles/ProviseurView";
 import { CenseurView } from "@/roles/CenseurView";
 import { SurveillantView } from "@/roles/SurveillantView";
+import { PromoterView } from "@/roles/PromoterView";
 
 export default function DemoFrontend() {
   // État pour piloter la démo
@@ -39,6 +40,8 @@ export default function DemoFrontend() {
         return <SurveillantView />;
       case "Proviseur":
         return <ProviseurView />;
+      case "Promoteur":
+        return <PromoterView />;
       default:
         return <EnseignantView />;
     }
@@ -70,6 +73,9 @@ export default function DemoFrontend() {
             "Eleve",
             "Intendant",
             "Proviseur",
+            "Surveillant",
+            "Censeur",
+            "Promoteur",
           ].map((role) => (
             <button
               key={role}
