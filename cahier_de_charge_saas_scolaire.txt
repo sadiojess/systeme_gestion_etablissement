@@ -1,0 +1,519 @@
+?? CAHIER DES CHARGES
+SaaS de Gestion Scolaire Multi-Établissements
+1?? PRÉSENTATION GÉNÉRALE DU PROJET
+1.1 Objectif
+
+Développer une plateforme SaaS (Software as a Service) permettant la gestion complète d’un ou plusieurs établissements scolaires :
+
+Gestion administrative
+
+Gestion pédagogique
+
+Gestion financière
+
+Gestion disciplinaire
+
+Services annexes
+
+Communication
+
+Génération de documents officiels
+
+Multi-sections (Francophone / Anglophone / Bilingue)
+
+1.2 Vision du Produit
+
+Créer un système :
+
+? Multi-établissements (Multi-tenant)
+
+? Multi-sections (FR / EN / Bilingue)
+
+? Adaptable aux règles académiques locales
+
+? Sécurisé et traçable
+
+? Accessible sur navigateur (mobile + desktop)
+
+? Évolutif (SMS, Mobile Money, API externes)
+
+2?? ARCHITECTURE GLOBALE
+2.1 Structure Multi-Établissements
+Entités principales :
+
+École (School)
+
+Section (FR / EN / Bilingue)
+
+Année académique
+
+Cycle
+
+Niveau
+
+Classe
+
+Chaque donnée est liée à :
+
+school_id
+
+section_id
+
+3?? ACTEURS & RÔLES DU SYSTÈME
+3.1 Rôles Principaux
+1. Promoteur (Vue Multi-Écoles)
+
+Supervision globale
+
+Statistiques consolidées
+
+Gestion abonnements SaaS
+
+2. Proviseur (Administrateur principal)
+
+Validation finale des bulletins
+
+Configuration académique
+
+Rapports stratégiques
+
+Gestion du personnel
+
+3. Censeur (Responsable pédagogique)
+
+Gestion classes & matières
+
+Emplois du temps
+
+Validation des notes
+
+Calcul et publication des rangs
+
+Clôture des périodes
+
+4. Surveillant Général
+
+Gestion absences & retards
+
+Discipline & sanctions
+
+Note de conduite
+
+Billets de sortie
+
+5. Secrétaire
+
+Inscriptions
+
+Dossiers numériques
+
+Transferts
+
+Examens officiels
+
+Certificats & documents
+
+6. Comptable
+
+Encaissement frais
+
+Gestion impayés
+
+Reçus numériques
+
+Journal de caisse
+
+Salaires & vacations
+
+7. Professeur
+
+Cahier de texte obligatoire
+
+Saisie des notes
+
+Appel en classe
+
+Dépôt de ressources
+
+Appréciations bulletin
+
+8. Parent
+
+Consultation notes
+
+Suivi financier
+
+Alertes absences
+
+Messagerie
+
+9. Élève
+
+Emploi du temps
+
+Résultats
+
+Supports pédagogiques
+
+Devoirs
+
+10. Administrateur Système
+
+Gestion rôles & permissions (ACL)
+
+Sauvegardes
+
+Logs d’audit
+
+Maintenance
+
+4?? MODULES FONCTIONNELS
+MODULE 1 : SYSTÈME & SÉCURITÉ
+
+Gestion multi-écoles
+
+Gestion des sections (FR/EN/Bilingual)
+
+Gestion rôles & permissions
+
+Journal d’audit (audit_logs)
+
+Soft deletes
+
+Sauvegardes automatiques
+
+Multilingue (i18n)
+
+MODULE 2 : STRUCTURE ACADÉMIQUE
+
+Cycles
+
+Niveaux
+
+Classes
+
+Matières
+
+Coefficients
+
+Affectation professeurs
+
+Emploi du temps
+
+Gestion des salles
+
+Détection conflits horaires
+
+MODULE 3 : GESTION DES ÉLÈVES
+
+Inscription
+
+Fiche élève 360°
+
+Matricule automatique
+
+Dossier numérique (scan documents)
+
+Historique multi-années
+
+Transfert entrée/sortie
+
+MODULE 4 : PÉDAGOGIE
+4.1 Cahier de Texte Numérique (Obligatoire)
+
+Titre leçon
+
+Objectifs
+
+Contenu
+
+Devoirs
+
+Blocage saisie note si non rempli
+
+4.2 Gestion des Notes (Workflow 3 États)
+
+Brouillon (Prof)
+
+Soumis (Censeur)
+
+Publié (Parent/Élève)
+
+4.3 Calcul des Moyennes
+
+Calcul individuel en temps réel
+
+Calcul rang déclenché par Censeur
+
+Clôture période
+
+Génération bulletins PDF
+
+MODULE 5 : DISCIPLINE & VIE SCOLAIRE
+
+Absences par heure
+
+Justification par surveillant
+
+Déduction automatique (-0,5 pt)
+
+Note de conduite
+
+Casier disciplinaire
+
+Sanctions
+
+Délégués de classe
+
+MODULE 6 : FINANCES
+6.1 Paramétrage
+
+Types de frais
+
+Tranches
+
+Dates butoirs
+
+6.2 Encaissement
+
+Paiement cash
+
+Mobile Money (évolutif)
+
+Reçu numérique avec QR Code
+
+6.3 Verrouillage Financier
+
+Si impayé :
+
+Blocage accès notes/bulletin côté parent
+
+MODULE 7 : SERVICES ANNEXES
+
+Cantine
+
+Transport scolaire
+
+Bibliothèque (CDI)
+
+Inventaire matériel
+
+MODULE 8 : COMMUNICATION
+
+Notifications internes
+
+SMS (API passerelle)
+
+Circulaires
+
+Alertes absences
+
+Rappels paiement
+
+5?? FLUX DE DONNÉES (PROCESSUS MÉTIER)
+A. Flux de Vie Élève
+
+Inscription ? Paiement ? Activation ? Notes ? Passage ? Bulletin ? Archivage
+
+B. Flux Pédagogique
+
+Création classe ? Saisie note ? Validation ? Clôture ? Calcul rang ? Publication
+
+C. Flux Disciplinaire
+
+Absence ? Injustifiée ? Justification ? Recalcul conduite
+
+D. Flux Financier
+
+Définition frais ? Paiement ? Mise à jour solde ? Déverrouillage accès
+
+6?? GESTION BILINGUE (FR / EN)
+6.1 Sections
+
+Table sections :
+
+FR (Note /20)
+
+EN (Grade A-F ou GPA)
+
+Bilingue
+
+6.2 Système de Notation Flexible
+
+Table grading_policies :
+
+scale_20
+
+letter_scale
+
+GPA
+
+6.3 Templates Bulletins
+
+Template Francophone
+
+Template Anglophone
+
+Template Bilingue
+
+7?? INTERFACES UTILISATEURS (UI/UX)
+Structure commune
+
+Sidebar
+
+Topbar
+
+Dashboard
+
+Notifications
+
+Interfaces clés
+Professeur
+
+Agenda
+
+Cahier de texte
+
+Grille type Excel
+
+Bouton "Soumettre"
+
+Comptable
+
+Recherche rapide
+
+Saisie versement
+
+Journal de caisse
+
+Surveillant
+
+Mur des absences
+
+Registre disciplinaire
+
+Parent (Mobile First)
+
+Progression paiement
+
+Dernières notes
+
+Alertes
+
+8?? ARCHITECTURE TECHNIQUE RECOMMANDÉE
+Backend
+
+Laravel (PHP)
+ou
+
+Node.js (Express)
+
+Base de données
+
+PostgreSQL (recommandé)
+
+Frontend
+
+React.js (SPA moderne)
+
+PDF
+
+DomPDF ou Puppeteer
+
+Stockage
+
+Supabase Storage / S3
+
+Hébergement
+
+AWS / DigitalOcean
+
+9?? STRUCTURE DE BASE DE DONNÉES (Résumé)
+Tables principales :
+
+schools
+
+sections
+
+users
+
+roles
+
+permissions
+
+students
+
+parents
+
+classes
+
+subjects
+
+grades
+
+evaluations
+
+payments
+
+attendances
+
+sanctions
+
+lesson_logs
+
+notifications
+
+audit_logs
+
+?? ROADMAP DE DÉVELOPPEMENT
+Phase 1 : Noyau administratif
+
+Classes – Utilisateurs – Élèves
+
+Phase 2 : Module Financier
+
+Frais – Paiements – Reçus
+
+Phase 3 : Module Pédagogique
+
+Cahier de texte – Notes
+
+Phase 4 : Moteur de calcul
+
+Moyennes – Rangs – Bulletins
+
+Phase 5 : Portail Parent/Élève
+Phase 6 : Services annexes
+1??1?? POINTS STRATÉGIQUES CRITIQUES
+
+Indexation school_id obligatoire
+
+Soft deletes
+
+Audit logs
+
+Système d’ACL strict
+
+Architecture prête pour SMS API
+
+Prévision Mobile Money
+
+Sécurité RGPD-like
+
+?? CONCLUSION
+
+Votre projet est :
+
+? Structuré
+
+? SaaS-ready
+
+? Multi-écoles
+
+? Bilingue-ready
+
+? Évolutif
+
+? Professionnel
+
+Il peut devenir un ERP scolaire complet adapté au système camerounais et bilingue.
